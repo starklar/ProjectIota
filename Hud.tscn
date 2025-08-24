@@ -1,0 +1,148 @@
+[gd_scene load_steps=5 format=3 uid="uid://oxg2myoblcyy"]
+
+[ext_resource type="FontFile" uid="uid://bdta17papphvs" path="res://Naturaly.otf" id="1_37p78"]
+[ext_resource type="Script" uid="uid://cw3h54a34nwqw" path="res://Hud.cs" id="1_64ctp"]
+[ext_resource type="Texture2D" uid="uid://bv1hetqkege" path="res://Sprites/TextBar.png" id="3_u6ohr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u6ohr"]
+texture = ExtResource("3_u6ohr")
+
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("LevelChangeLabel", "ScoreLabel", "FinalScoreLabel", "VisibileTimer", "ChangesPanel", "GameOverPanel") groups=["NewGame"]]
+script = ExtResource("1_64ctp")
+LevelChangeLabel = NodePath("PanelContainer/NextLevelBox/LevelChanges/LevelChangesLabel")
+ScoreLabel = NodePath("ScoreLabel")
+FinalScoreLabel = NodePath("GameOverPanel/NextLevelBox/LevelChanges/LevelChangesLabel")
+VisibileTimer = NodePath("VisibleTimer")
+ChangesPanel = NodePath("PanelContainer")
+GameOverPanel = NodePath("GameOverPanel")
+
+[node name="VisibleTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_left = 1007.0
+offset_right = 1152.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 48
+text = "Score: 0"
+horizontal_alignment = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -66.0
+offset_right = 128.0
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="NextLevelBox" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Sprite2D" type="TextureRect" parent="PanelContainer/NextLevelBox"]
+layout_mode = 2
+texture = ExtResource("3_u6ohr")
+
+[node name="Label" type="Label" parent="PanelContainer/NextLevelBox/Sprite2D"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.5
+offset_top = -20.5
+offset_right = 31.5
+offset_bottom = 20.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 32
+text = "!!ALERT!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelChanges" type="PanelContainer" parent="PanelContainer/NextLevelBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_u6ohr")
+
+[node name="LevelChangesLabel" type="Label" parent="PanelContainer/NextLevelBox/LevelChanges"]
+layout_mode = 2
+text = "
+ENEMY MAX ATTACK SPEED UP!
+ENEMY MIN ATTACK SPEED UP!
+YOU HAVE BEEN HEALED!
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -66.0
+offset_right = 128.0
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="NextLevelBox" type="VBoxContainer" parent="GameOverPanel"]
+layout_mode = 2
+alignment = 1
+
+[node name="Sprite2D" type="TextureRect" parent="GameOverPanel/NextLevelBox"]
+layout_mode = 2
+texture = ExtResource("3_u6ohr")
+
+[node name="Label" type="Label" parent="GameOverPanel/NextLevelBox/Sprite2D"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.5
+offset_top = -20.5
+offset_right = 31.5
+offset_bottom = 20.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_37p78")
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelChanges" type="PanelContainer" parent="GameOverPanel/NextLevelBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_u6ohr")
+
+[node name="LevelChangesLabel" type="Label" parent="GameOverPanel/NextLevelBox/LevelChanges"]
+layout_mode = 2
+text = "
+FINAL SCORE: 0
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="VisibleTimer" to="." method="OnTimerEnd"]
